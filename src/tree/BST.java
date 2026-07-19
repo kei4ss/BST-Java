@@ -88,8 +88,7 @@ public class BST {
             return false;
         }
         if(Objects.equals(node.value, value)) return true;
-
-
+        
         if(value < node.value) return this.nodeIsInCorrectPosition(node.left, value);
         return this.nodeIsInCorrectPosition(node.right, value);
     }

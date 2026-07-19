@@ -1,8 +1,22 @@
+import tree.AVL;
 import tree.BST;
 
-
-
 void main() {
+    runAVLTest();
+}
+
+void runAVLTest(){
+    AVL tree = new AVL();
+    // This will execute a double rotation... I think
+    tree.insert(1);
+    tree.insert(5);
+    tree.insert(3);
+
+    // confirm
+    tree.showRootAndChildren();
+}
+
+void runBSTTest(){
     /*
      * BST Valida
      * Estrutura resultante:
@@ -81,8 +95,6 @@ void main() {
 
     BST nullTree = new BST();
     verifiqueBST(nullTree);
-
-
 }
 
 void verifiqueBST(BST bst){
