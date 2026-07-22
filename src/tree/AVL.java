@@ -1,5 +1,7 @@
 package tree;
 
+import java.util.List;
+
 public class AVL {
     private NodeAVL root;
 
@@ -9,8 +11,14 @@ public class AVL {
         this.root = new NodeAVL(value);
     }
 
+    public void insert(List<Integer> numberList){
+        for(Integer i:numberList){
+            this.insert(i);
+        }
+    }
+
     public void insert(int v){
-        System.out.printf("ADDING %d \n", v);
+        //System.out.printf("ADDING %d \n", v);
         this.root = this.insert(this.root, v);
     }
 
@@ -20,19 +28,28 @@ public class AVL {
         System.out.printf("%d    %d \n", this.root.left.value, this.root.right.value);
     }
 
+    public NodeAVL getNodeByValue(int v){
+        return this.search(this.root, v);
+    }
+
+    private NodeAVL search(NodeAVL node, int value){
+        if(node == null) return null;
+        else if(node.value == value) return node;
+        else if(node.value < value) return this.search(node.right, value);
+        else if(node.value > value) return this.search(node.left, value);
+        return null;
+    }
+
     private NodeAVL insert(NodeAVL node, int v){
         if(node == null) return new NodeAVL(v);
 
         if(node.value > v){
-            System.out.printf("Its less than %d \n", node.value);
             node.left = this.insert(node.left, v);
         }
         else if (node.value < v){
-            System.out.printf("Its greater than %d \n", node.value);
             node.right = this.insert(node.right, v);
         }
         else{
-            System.out.printf("Value already exists in this tree! %d \n", node.value);
             return node;
         }
 
@@ -44,14 +61,14 @@ public class AVL {
         //       2      ->   1   3
         //      1
         if(FE > 1 && v < node.left.value){
-            System.out.printf("Starting rotation right to %d \n", node.value);
+            //System.out.printf("Starting rotation right to %d \n", node.value);
             return this.rotate_right(node);
         }
         //    3           4
         //     4   ->    3 5
         //      5
         if(FE < -1 && v > node.right.value){
-            System.out.printf("Starting rotation left to %d \n", node.value);
+            //System.out.printf("Starting rotation left to %d \n", node.value);
             return this.rotate_left(node);
         }
 
@@ -59,7 +76,7 @@ public class AVL {
         //    1   ->     2  ->   1 3
         //     2        1
         if(FE > 1 && v > node.left.value){
-            IO.println("Starting double rotation: LEFT-RIGHT");
+            //IO.println("Starting double rotation: LEFT-RIGHT");
             node.left = this.rotate_left(node.left);
             return this.rotate_right(node);
         }
@@ -68,7 +85,7 @@ public class AVL {
         //      5   ->    4    ->     3  5
         //    4             5
         if(FE < -1 && v < node.right.value){
-            IO.println("Starting double rotation: RIGHT-LEFT");
+            //IO.println("Starting double rotation: RIGHT-LEFT");
             node.right = this.rotate_right(node.right);
             return this.rotate_left(node);
         }

@@ -57,6 +57,11 @@ public class BST {
         return this.seeElements(this.root);
     }
 
+
+    public Node find(int value){
+        return this.getNodeByValue(this.root, value);
+    }
+
     /**
      * Verifica se a arvore esta de acordo com as regras que regem
      * a construcao de uma arvore binaria de busca
